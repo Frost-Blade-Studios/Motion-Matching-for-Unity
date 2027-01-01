@@ -46,6 +46,9 @@ namespace MxMEditor
         {
             m_data = (AnimationModule)target;
 
+            m_data.EnsureInitialized();
+            serializedObject.Update();
+
             m_spCompositeCategories = serializedObject.FindProperty("m_compositeCategories");
             m_spAnimIdleSets = serializedObject.FindProperty("m_animIdleSets");
             m_spBlendSpaces = serializedObject.FindProperty("m_blendSpaces");
@@ -1439,7 +1442,8 @@ namespace MxMEditor
             {
                 foreach (MxMAnimationClipComposite composite in m_data.CompositeCategories[i].Composites)
                 {
-                    composite.CategoryId = i;
+                    if (composite != null)
+                        composite.CategoryId = i;
                 }
             }
         }

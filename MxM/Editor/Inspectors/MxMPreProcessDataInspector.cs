@@ -88,6 +88,9 @@ namespace MxMEditor
         {
             m_data = (MxMPreProcessData)target;
 
+            m_data.EnsureInitialized();
+            serializedObject.Update();
+
             m_spTargetPrefab = serializedObject.FindProperty("m_targetPrefab");
             m_spPoseInterval = serializedObject.FindProperty("m_poseInterval");
             m_spEmbedAnimClipsInAnimData = serializedObject.FindProperty("m_embedAnimClipsInAnimData");
@@ -2785,7 +2788,8 @@ namespace MxMEditor
             {
                 foreach(MxMAnimationClipComposite composite in m_data.CompositeCategories[i].Composites)
                 {
-                    composite.CategoryId = i;
+                    if (composite != null)
+                        composite.CategoryId = i;
                 }
             }
         }

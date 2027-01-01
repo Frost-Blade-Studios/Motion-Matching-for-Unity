@@ -132,6 +132,19 @@ namespace MxMEditor
         *********************************************************************************************/
         private void OnEnable()
         {
+            EnsureInitialized();
+        }
+
+        //============================================================================================
+        /**
+        *  @brief Creates any missing default data. Safe to call repeatedly.
+        *
+        *  While a new asset is being named in the project window, Unity shows its inspector before
+        *  OnEnable has been called on the asset. The inspector must call this before using the data.
+        *
+        *********************************************************************************************/
+        public void EnsureInitialized()
+        {
             StopUnusedWarnings();
 
             if (m_compositeCategories == null)
