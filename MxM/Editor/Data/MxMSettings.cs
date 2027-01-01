@@ -34,6 +34,9 @@ namespace MxMEditor
                 settings.ActiveBlendSpace = null;
                 settings.HelpActive = false;
 
+                if (!AssetDatabase.IsValidFolder("Assets/Plugins"))
+                    AssetDatabase.CreateFolder("Assets", "Plugins");
+
                 AssetDatabase.CreateAsset(settings, k_mxmSettingsPath);
                 AssetDatabase.SaveAssets();
             }
